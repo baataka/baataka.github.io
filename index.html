@@ -214,6 +214,11 @@ mark.todo {
 .channel h3 { font-size: 1.1rem; }
 .channel p { font-size: .92rem; }
 .channel .url { font-size: .88rem; font-weight: 700; overflow-wrap: anywhere; }
+.channel .url a { text-underline-offset: 4px; }
+.channel.wide { grid-column: 1 / -1; }
+.yt { list-style: none; margin: .2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; }
+.yt li { display: grid; gap: .35rem; align-content: start; min-width: 0; padding-top: .75rem; border-top: 1px dashed var(--ink-soft); }
+.yt h4 { font-size: 1.05rem; }
 
 /* お問い合わせ */
 .contact-box { border: var(--line) solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--paper); padding: 2rem; display: grid; gap: 1rem; max-width: 720px; }
@@ -237,6 +242,7 @@ footer .logo { font-size: 1.05rem; color: var(--ink); }
   .steps li::before { grid-row: span 2; }
   .two { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
   .channels { grid-template-columns: minmax(0, 1fr); }
+  .yt { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) {
   .hero-copy { padding: 1.4rem 1.2rem 1.6rem; }
@@ -461,17 +467,21 @@ footer .logo { font-size: 1.05rem; color: var(--ink); }
         <h2>新しい話はこちらから</h2>
       </header>
       <div class="channels">
-        <div class="channel">
+        <div class="channel wide">
           <p class="kind">動画</p>
-          <h3>YouTube「がんじい日本史」</h3>
-          <p>教科書が書かない日本史を、1分のマンガ動画で。がんじいとイチヤの意見を、資料をもとに見比べます。</p>
-          <p class="url"><a href="https://www.youtube.com/@ganzi-nihonshi" target="_blank" rel="noopener">@ganzi-nihonshi</a></p>
-        </div>
-        <div class="channel">
-          <p class="kind">動画</p>
-          <h3>YouTube「がんじいの選挙教室」</h3>
-          <p>選挙の決まりを、1分の動画で確かめられます。</p>
-          <p class="url"><a href="https://www.youtube.com/@ganjii_senkyo" target="_blank" rel="noopener">@ganjii_senkyo</a></p>
+          <h3>YouTube</h3>
+          <ul class="yt">
+            <li>
+              <h4>がんじい日本史</h4>
+              <p>教科書が書かない日本史を、1分のマンガ動画で。がんじいとイチヤの意見を、資料をもとに見比べます。</p>
+              <p class="url"><a href="https://www.youtube.com/@ganzi-nihonshi" target="_blank" rel="noopener">@ganzi-nihonshi</a></p>
+            </li>
+            <li>
+              <h4>がんじいの選挙教室</h4>
+              <p>選挙の決まりを、1分の動画で確かめられます。</p>
+              <p class="url"><a href="https://www.youtube.com/@ganjii_senkyo" target="_blank" rel="noopener">@ganjii_senkyo</a></p>
+            </li>
+          </ul>
         </div>
         <div class="channel">
           <p class="kind">ニュースレター</p>
