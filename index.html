@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="img/avatar.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ばーたかカンパニー">
+<meta property="og:description" content="ばーたかカンパニーは、生成AIで歴史や選挙の仕組みを解説するマンガを作り、Kindleで出版しています。">
+<meta property="og:url" content="https://baataka.github.io/">
+<meta property="og:image" content="https://baataka.github.io/img/avatar.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@BaatakaWeb3">
+<style>body{margin:0}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>ばーたかカンパニー</title>
+<meta name="description" content="ばーたかカンパニーは、生成AIで歴史や選挙の仕組みを解説するマンガを作り、Kindleで出版しています。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Dela+Gothic+One&display=swap">
+<style>
+/* Layout: マンガの1ページのように、太い墨線の「コマ」で区切る。墨＋朱の二色刷りに、スクリーントーンの網点を少しだけ。 */
+:root {
+  --paper: #fbfaf7;
+  --ink: #1b1918;
+  --ink-soft: #5b5650;
+  --tone: #efece6;
+  --dot: #cdc8c0;
+  --spot: #b3122e;
+  --on-spot: #ffffff;
+  --todo: #fff1a1;
+  --todo-ink: #4d3f00;
+  --display: "Dela Gothic One", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --body: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --line: 3px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #151413; --ink: #f0ede7; --ink-soft: #b3ada5; --tone: #222020; --dot: #3b3835;
+    --spot: #ff5c70; --on-spot: #1b0a0d; --todo: #4a3d00; --todo-ink: #ffe680;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #151413; --ink: #f0ede7; --ink-soft: #b3ada5; --tone: #222020; --dot: #3b3835;
+  --spot: #ff5c70; --on-spot: #1b0a0d; --todo: #4a3d00; --todo-ink: #ffe680;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.85;
+  -webkit-text-size-adjust: 100%;
+}
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; line-height: 1.35; margin: 0; text-wrap: balance; word-break: auto-phrase; }
+.nb { display: inline-block; }
+p { margin: 0; }
+a { color: inherit; }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--spot); outline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+
+.wrap {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+mark.todo {
+  background: var(--todo);
+  color: var(--todo-ink);
+  font-weight: 700;
+  padding: 0 .3em;
+  border-radius: 2px;
+}
+
+/* 叩き台の注意書き */
+.draftbar { background: var(--todo); color: var(--todo-ink); font-size: .875rem; }
+.draftbar .wrap { padding-block: .5rem; }
+
+/* ヘッダー */
+.site { border-bottom: var(--line) solid var(--ink); }
+.site .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding-block: .9rem; }
+.logo { font-family: var(--display); font-size: 1.35rem; text-decoration: none; letter-spacing: .02em; }
+.logo span { color: var(--spot); }
+.site nav { min-width: 0; max-width: 100%; overflow-x: auto; }
+.site nav ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; white-space: nowrap; font-size: .95rem; font-weight: 700; }
+.site nav a { text-decoration: none; }
+.site nav a:hover { color: var(--spot); }
+
+/* ヒーロー */
+.hero {
+  border-bottom: var(--line) solid var(--ink);
+  background-image: radial-gradient(var(--dot) 1.1px, transparent 1.3px);
+  background-size: 7px 7px;
+}
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 2.5rem; align-items: center; padding-block: 3.5rem 4rem; }
+.hero-copy { background: var(--paper); border: var(--line) solid var(--ink); padding: 2rem 2rem 2.25rem; display: grid; gap: 1.1rem; min-width: 0; }
+.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .14em; color: var(--spot); }
+.hero h1 { font-size: clamp(1.9rem, 4.6vw, 3.1rem); }
+.hero h1 em { font-style: normal; color: var(--spot); }
+.lead { font-size: 1.05rem; max-width: 34em; }
+.cta { display: flex; flex-wrap: wrap; gap: .75rem; padding-top: .25rem; }
+.btn {
+  display: inline-block; text-decoration: none; font-weight: 700;
+  padding: .7rem 1.3rem; border: var(--line) solid var(--ink);
+  background: var(--paper); color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform .12s, box-shadow .12s;
+}
+.btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.btn.primary { background: var(--spot); color: var(--on-spot); }
+
+.hero-art { position: relative; min-width: 0; }
+.stack { position: relative; margin: 0 auto; width: 100%; max-width: 440px; aspect-ratio: 1 / 1.02; }
+.stack img {
+  position: absolute; top: 6%; width: 50%;
+  border: var(--line) solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+}
+.stack img:nth-child(1) { left: 0; transform: rotate(-7deg); }
+.stack img:nth-child(2) { left: 25%; top: 0; z-index: 2; }
+.stack img:nth-child(3) { left: 50%; transform: rotate(6deg); z-index: 1; }
+.bubble {
+  position: absolute; z-index: 3; right: -2%; bottom: 6%;
+  font-family: var(--display); font-size: clamp(1.3rem, 3vw, 1.8rem);
+  background: var(--paper); color: var(--ink);
+  border: var(--line) solid var(--ink); border-radius: 50%;
+  padding: .9rem 1.4rem; line-height: 1;
+}
+.bubble::after {
+  content: ""; position: absolute; left: 18%; top: -18px;
+  border: 12px solid transparent; border-bottom: 18px solid var(--ink); border-top: 0;
+  transform: rotate(-24deg);
+}
+.bubble small { display: block; font-family: var(--body); font-size: .7rem; font-weight: 700; color: var(--ink-soft); margin-top: .35rem; text-align: center; }
+
+/* セクション共通 */
+.section { padding-block: 4rem; border-bottom: var(--line) solid var(--ink); }
+.section.tone { background: var(--tone); }
+.sec-head { display: grid; gap: .35rem; margin-bottom: 2.25rem; }
+.sec-head h2 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); }
+.sec-head p.sub { color: var(--ink-soft); max-width: 40em; }
+
+/* 作品 */
+.series { display: grid; gap: 1.5rem; }
+.series + .series { margin-top: 3.5rem; padding-top: 3rem; border-top: 1px dashed var(--ink-soft); }
+.series-head { display: grid; gap: .6rem; max-width: 46em; }
+.series-head h3 { font-size: clamp(1.2rem, 2.5vw, 1.55rem); }
+.series-head h3 .sub { display: block; font-family: var(--body); font-weight: 700; font-size: .8rem; letter-spacing: .1em; color: var(--spot); }
+.meta { font-size: .9rem; font-weight: 700; }
+.books { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.75rem; }
+.book { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: .5rem; min-width: 0; }
+.book .cover { display: block; border: var(--line) solid var(--ink); box-shadow: 5px 5px 0 var(--ink); margin-bottom: .6rem; transition: transform .12s, box-shadow .12s; }
+.book a.cover:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
+.book h4 { font-size: 1.15rem; }
+.badges { display: flex; flex-wrap: wrap; gap: .4rem; }
+.badge { font-size: .75rem; font-weight: 700; padding: .1rem .55rem; border: 2px solid var(--ink); letter-spacing: .04em; }
+.badge.on { background: var(--spot); border-color: var(--spot); color: var(--on-spot); }
+.book p { font-size: .95rem; }
+.book .date { font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.book .buy { font-size: .9rem; font-weight: 700; }
+.book .buy a { text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.series-foot { font-size: .9rem; color: var(--ink-soft); }
+.credit { margin-top: 3rem; font-size: .82rem; color: var(--ink-soft); }
+
+/* できること＝コマ割り */
+.koma { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.panel { background: var(--paper); border: var(--line) solid var(--ink); padding: 1.5rem 1.5rem 1.6rem; display: grid; align-content: start; gap: .7rem; min-width: 0; }
+.panel h3 { font-size: 1.25rem; }
+.panel p { font-size: .97rem; }
+.panel .tag { font-size: .75rem; font-weight: 700; letter-spacing: .12em; color: var(--spot); }
+.panel ul { margin: 0; padding-left: 1.2em; font-size: .95rem; }
+.panel .price { font-size: .9rem; font-weight: 700; }
+.p1 { grid-column: span 4; background-image: radial-gradient(var(--dot) 1.1px, transparent 1.3px); background-size: 7px 7px; background-color: var(--paper); }
+.p1 h3 { font-size: 1.6rem; }
+.p1 > * { background: var(--paper); }
+.p1 .inner { padding: 1rem 1.1rem; border: 2px solid var(--ink); display: grid; gap: .6rem; }
+.p2 { grid-column: span 2; }
+.p3 { grid-column: span 3; }
+.p4 { grid-column: span 3; }
+
+/* 制作の流れ */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; counter-reset: step; }
+.steps li { counter-increment: step; border-top: var(--line) solid var(--ink); padding-top: .9rem; display: grid; gap: .4rem; align-content: start; min-width: 0; }
+.steps li::before { content: counter(step); font-family: var(--display); font-size: 2rem; line-height: 1; color: var(--spot); }
+.steps h3 { font-size: 1.05rem; }
+.steps p { font-size: .92rem; }
+.process-note { margin-top: 2rem; padding: 1rem 1.25rem; border-left: 6px solid var(--spot); background: var(--tone); max-width: 44em; font-size: .95rem; }
+
+/* プロフィール＋事業者情報 */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+.profile { display: grid; gap: 1rem; }
+.profile .name { display: flex; align-items: center; gap: 1rem; }
+.avatar { flex: none; width: 104px; height: 104px; border: var(--line) solid var(--ink); border-radius: 50%; box-shadow: 4px 4px 0 var(--ink); background: #ffffff; object-fit: cover; }
+.profile .name h3 { font-size: 1.5rem; }
+.profile .name p { font-size: .9rem; color: var(--ink-soft); }
+.profile .bio { max-width: 34em; }
+.facts h3 { font-size: 1.15rem; margin-bottom: .75rem; }
+.facts dl { margin: 0; border-top: var(--line) solid var(--ink); }
+.facts .row { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--ink-soft); }
+.facts dt { font-weight: 700; font-size: .9rem; }
+.facts dd { margin: 0; font-size: .95rem; }
+.facts dd ul { margin: 0; padding-left: 1.1em; }
+
+/* 発信 */
+.channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.channel { border: var(--line) solid var(--ink); padding: 1.25rem; display: grid; gap: .45rem; align-content: start; background: var(--paper); min-width: 0; }
+.channel .kind { font-size: .75rem; font-weight: 700; letter-spacing: .12em; color: var(--spot); }
+.channel h3 { font-size: 1.1rem; }
+.channel p { font-size: .92rem; }
+.channel .url { font-size: .88rem; font-weight: 700; overflow-wrap: anywhere; }
+
+/* お問い合わせ */
+.contact-box { border: var(--line) solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--paper); padding: 2rem; display: grid; gap: 1rem; max-width: 720px; }
+.contact-box ul { margin: 0; padding-left: 1.2em; }
+.mail { font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; }
+.contact-box .small { font-size: .88rem; color: var(--ink-soft); }
+
+footer.site-foot { padding-block: 2rem 2.5rem; font-size: .85rem; color: var(--ink-soft); }
+footer.site-foot .wrap { display: grid; gap: .4rem; }
+footer .logo { font-size: 1.05rem; color: var(--ink); }
+
+/* 画面がせまいとき */
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); padding-block: 2rem 3rem; gap: 2rem; }
+  .stack { max-width: 360px; }
+  .books { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .koma { grid-template-columns: minmax(0, 1fr); }
+  .p1, .p2, .p3, .p4 { grid-column: auto; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .steps li { grid-template-columns: 2.6rem minmax(0, 1fr); column-gap: .75rem; }
+  .steps li::before { grid-row: span 2; }
+  .two { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .channels { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .hero-copy { padding: 1.4rem 1.2rem 1.6rem; }
+  .books { gap: 1.75rem 1rem; }
+  .book h4 { font-size: 1rem; }
+  .book p { font-size: .88rem; }
+  .facts .row { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+  .contact-box { padding: 1.4rem; }
+  .bubble { right: 0; }
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top">ばーたか<span>カンパニー</span></a>
+    <nav aria-label="ページ内の案内">
+      <ul>
+        <li><a href="#works">作品</a></li>
+        <li><a href="#services">できること</a></li>
+        <li><a href="#process">制作の流れ</a></li>
+        <li><a href="#profile">プロフィール</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">AIマンガの制作と電子出版</p>
+        <h1><span class="nb">むずかしい</span><span class="nb">決まりごとを、</span><span class="nb"><em>マンガ</em>で</span><span class="nb">読める形に。</span></h1>
+        <p class="lead">ばーたかカンパニーは、生成AIを使って、歴史や選挙など社会の仕組みを解説するマンガを作り、Kindleで出版しています。紹介マンガの制作や、地域の団体のためのアプリづくりもお引き受けします。</p>
+        <div class="cta">
+          <a class="btn primary" href="#works">作品を見る</a>
+          <a class="btn" href="#contact">お仕事を相談する</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="stack">
+          <img src="img/senkyo-chijousen.jpg" width="480" height="768" alt="『教科書が書かない選挙 地上戦の巻』の表紙">
+          <img src="img/nihonshi-1.jpg" width="480" height="768" alt="『教科書が書かない日本史 第1集』の表紙">
+          <img src="img/senkyo-kuchusen.jpg" width="480" height="768" alt="『教科書が書かない選挙 空中戦の巻』の表紙">
+        </div>
+        <p class="bubble">待てい！<small>参謀・がんじい</small></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" class="section">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">作品</p>
+        <h2>出版している本</h2>
+        <p class="sub">どちらのシリーズも、参謀のがんじいと咲耶の掛け合いで進みます。表紙を押すとAmazonの販売ページが開きます。</p>
+      </header>
+
+      <article class="series">
+        <div class="series-head">
+          <h3><span class="sub">シリーズ 全3巻</span>がんじいと咲耶の 教科書が書かない選挙</h3>
+          <p>公職選挙法の「できる・できない」を、一話ずつマンガで確かめるシリーズです。がんじいが「待てい！」と止めながら、事前運動・戸別訪問・寄附の禁止などを解説します。特定の政党に寄らない、中立の教科書です。</p>
+          <p class="meta">電子版 各780円／ペーパーバック 1,452円（税込・A5判）</p>
+        </div>
+        <ul class="books">
+          <li class="book">
+            <a class="cover" href="https://www.amazon.co.jp/dp/B0HNF3L6N1" target="_blank" rel="noopener"><img src="img/senkyo-chijousen.jpg" width="480" height="768" alt="地上戦の巻の表紙"></a>
+            <div class="badges"><span class="badge on">発売中</span></div>
+            <h4>地上戦の巻</h4>
+            <p>あいさつ回り、駅立ち、ポスター、ビラ、後援会、選挙カー。足を使う活動の決まりをまとめました。</p>
+            <p class="date">2026年11月1日発売・電子版は読み放題の対象</p>
+            <p class="buy"><a href="https://www.amazon.co.jp/dp/B0HNF3L6N1" target="_blank" rel="noopener">電子版</a>／<a href="https://www.amazon.co.jp/dp/B0HQ4WR9RZ" target="_blank" rel="noopener">ペーパーバック</a></p>
+          </li>
+          <li class="book">
+            <a class="cover" href="https://www.amazon.co.jp/dp/B0HNPM4LL8" target="_blank" rel="noopener"><img src="img/senkyo-kuchusen.jpg" width="480" height="768" alt="空中戦の巻の表紙"></a>
+            <div class="badges"><span class="badge">予約受付中</span></div>
+            <h4>空中戦の巻</h4>
+            <p>SNSやネットを使った選挙運動の決まり。2027年3月から変わるルールにも対応しています。</p>
+            <p class="date">2026年11月15日発売予定</p>
+            <p class="buy"><a href="https://www.amazon.co.jp/dp/B0HNPM4LL8" target="_blank" rel="noopener">Amazonで予約する</a></p>
+          </li>
+          <li class="book">
+            <a class="cover" href="https://www.amazon.co.jp/dp/B0HPGNJ8G9" target="_blank" rel="noopener"><img src="img/senkyo-okane.jpg" width="480" height="768" alt="お金の巻の表紙"></a>
+            <div class="badges"><span class="badge">予約受付中</span></div>
+            <h4>お金の巻</h4>
+            <p>供託金、選挙公営、後援会と政党の会計、収支報告書まで。選挙のお金の決まりをまとめました。</p>
+            <p class="date">2026年11月29日発売予定</p>
+            <p class="buy"><a href="https://www.amazon.co.jp/dp/B0HPGNJ8G9" target="_blank" rel="noopener">Amazonで予約する</a></p>
+          </li>
+        </ul>
+      </article>
+
+      <article class="series">
+        <div class="series-head">
+          <h3><span class="sub">シリーズ 刊行中</span>がんじいと咲耶の 教科書が書かない日本史</h3>
+          <p>「あなたが習った歴史は、ひとつの見方にすぎなかった」。教科書ではさらりと流される日本史の出来事を、がんじいと咲耶の掛け合いで読むマンガです。全30話を、3〜4話ずつの「集」にまとめて刊行しています。</p>
+          <p class="meta">Kindle版 1冊250円から</p>
+        </div>
+        <ul class="books">
+          <li class="book">
+            <a class="cover" href="https://www.amazon.co.jp/dp/B0HM3H157F" target="_blank" rel="noopener"><img src="img/nihonshi-1.jpg" width="480" height="768" alt="日本史 第1集の表紙"></a>
+            <div class="badges"><span class="badge on">発売中</span></div>
+            <h4>第1集</h4>
+            <p>神武天皇／竹内文献／聖徳太子</p>
+            <p class="date">2026年11月1日発売・250円</p>
+            <p class="buy"><a href="https://www.amazon.co.jp/dp/B0HM3H157F" target="_blank" rel="noopener">Amazonで見る</a></p>
+          </li>
+          <li class="book">
+            <a class="cover" href="https://www.amazon.co.jp/dp/B0HM3NXRS9" target="_blank" rel="noopener"><img src="img/nihonshi-2.jpg" width="480" height="768" alt="日本史 第2集の表紙"></a>
+            <div class="badges"><span class="badge">予約受付中</span></div>
+            <h4>第2集</h4>
+            <p>鎖国／黒船／明治維新</p>
+            <p class="date">2026年11月15日発売予定・250円</p>
+            <p class="buy"><a href="https://www.amazon.co.jp/dp/B0HM3NXRS9" target="_blank" rel="noopener">Amazonで予約する</a></p>
+          </li>
+          <li class="book">
+            <a class="cover" href="https://www.amazon.co.jp/dp/B0HMND3Q4G" target="_blank" rel="noopener"><img src="img/nihonshi-3.jpg" width="480" height="768" alt="日本史 第3集の表紙"></a>
+            <div class="badges"><span class="badge">予約受付中</span></div>
+            <h4>第3集</h4>
+            <p>日露戦争／大東亜戦争／東京裁判／教科書裁判</p>
+            <p class="date">2026年12月1日発売予定・300円</p>
+            <p class="buy"><a href="https://www.amazon.co.jp/dp/B0HMND3Q4G" target="_blank" rel="noopener">Amazonで予約する</a></p>
+          </li>
+        </ul>
+        <p class="series-foot">第4集は2026年12月15日発売予定（<a href="https://www.amazon.co.jp/dp/B0HMPDF68L" target="_blank" rel="noopener">予約ページ</a>）。第5集以降も順に刊行します。</p>
+      </article>
+
+      <p class="credit">両シリーズは、CryptoNinjaの二次創作（非公式）として制作しています。</p>
+    </div>
+  </section>
+
+  <section id="services" class="section tone">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">できること</p>
+        <h2>お引き受けしている仕事</h2>
+      </header>
+      <div class="koma">
+        <div class="panel p1">
+          <div class="inner">
+            <p class="tag">いちばんの仕事</p>
+            <h3>マンガの企画・制作・出版</h3>
+            <p>テーマ選び、資料や法令の調べもの、ネーム、AIでの作画、文字入れ、表紙づくり、Kindle（電子版・紙の本）への登録まで、ひとりで通して仕上げます。</p>
+          </div>
+        </div>
+        <div class="panel p2">
+          <p class="tag">ご依頼</p>
+          <h3>紹介マンガ・説明マンガ</h3>
+          <p>人の歩みや団体の活動、商品の説明を、数ページのマンガにします。本の紹介ページ用のマンガも作っています。</p>
+          <p class="price">料金はご相談ください。</p>
+        </div>
+        <div class="panel p3">
+          <p class="tag">開発</p>
+          <h3>アプリ・Webサイトの企画と開発</h3>
+          <ul>
+            <li>少年野球の大会運営で負担の大きい、審判の手配をまとめて管理するアプリ</li>
+            <li>地域の団体ホームページの作り直しの設計</li>
+            <li>歩いて陣地を広げる位置情報ゲーム（開発中）</li>
+          </ul>
+        </div>
+        <div class="panel p4">
+          <p class="tag">講師</p>
+          <h3>講座・勉強会</h3>
+          <p>選挙の決まり、AIを使ったマンガづくり、発信のしかたなどをテーマに、勉強会の講師をお引き受けします。</p>
+          <p class="price">料金はご相談ください。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="section">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">制作の流れ</p>
+        <h2>マンガができるまで</h2>
+      </header>
+      <ol class="steps">
+        <li><h3>企画・調査</h3><p>テーマを選び、資料や法令を調べます。史跡などへの現地取材も行います。</p></li>
+        <li><h3>シナリオ・ネーム</h3><p>構成表と台本を作り、コマ割り（ネーム）を決めます。</p></li>
+        <li><h3>作画</h3><p>画像生成AIでコマを描き、納得いくまで描き直します。</p></li>
+        <li><h3>編集・仕上げ</h3><p>ページを組み、文字を入れ、表紙を作って校正します。</p></li>
+        <li><h3>出版・販売</h3><p>電子版と紙の本の原稿を作り、Kindleに登録して価格を決めます。</p></li>
+      </ol>
+      <p class="process-note">一話ごとに、法律や史料をどう確かめたかの記録を残しています。選挙のマンガは、法律の改正があれば注記を足して原稿を作り直します。</p>
+    </div>
+  </section>
+
+  <section id="profile" class="section tone">
+    <div class="wrap two">
+      <div class="profile">
+        <p class="eyebrow">プロフィール</p>
+        <div class="name">
+          <img class="avatar" src="img/avatar.jpg" width="280" height="280" alt="ばーたかのアイコン">
+          <div>
+            <h3>ばーたか</h3>
+            <p>ばーたかカンパニー 代表／マンガ著者</p>
+          </div>
+        </div>
+        <p class="bio">生成AIでマンガを作り、Kindleで出版しています。2026年7月にアプリの開発を始め、9月からAIマンガの制作に取りかかりました。同年11月1日に、個人事業「ばーたかカンパニー」として開業。AI時代の発信や、CryptoNinjaの二次創作（非公式）にも取り組んでいます。</p>
+        <p class="bio">親の介護のために早期退職し、同居する孫の世話もするなかで、世の中の仕組みが間違っていると感じることが多くありました。政治に興味を持つうちに、日本の歴史を学びたいと思うようになったのが、この仕事を始めたきっかけです。</p>
+      </div>
+      <div class="facts">
+        <h3>事業者情報</h3>
+        <dl>
+          <div class="row"><dt>屋号</dt><dd>ばーたかカンパニー</dd></div>
+          <div class="row"><dt>代表</dt><dd>ばーたか（髙場 裕次）</dd></div>
+          <div class="row"><dt>開業</dt><dd>2026年11月1日</dd></div>
+          <div class="row"><dt>所在地</dt><dd>愛知県名古屋市</dd></div>
+          <div class="row"><dt>事業内容</dt><dd><ul><li>マンガ・書籍の企画、制作、電子出版</li><li>紹介マンガ・説明マンガの制作</li><li>アプリ・Webサイトの企画、開発</li><li>講座・勉強会の講師</li></ul></dd></div>
+          <div class="row"><dt>連絡先</dt><dd><a href="mailto:mmnobd36@gmail.com">mmnobd36@gmail.com</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="channels" class="section">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">発信</p>
+        <h2>新しい話はこちらから</h2>
+      </header>
+      <div class="channels">
+        <div class="channel">
+          <p class="kind">ニュースレター</p>
+          <h3>Substack</h3>
+          <p>日本史マンガの各話の話題を、記事で掘り下げています。</p>
+          <p class="url"><a href="https://baataka.substack.com" target="_blank" rel="noopener">baataka.substack.com</a></p>
+        </div>
+        <div class="channel">
+          <p class="kind">動画</p>
+          <h3>YouTube「がんじいの選挙教室」</h3>
+          <p>選挙の決まりを、1分の動画で確かめられます。</p>
+          <p class="url"><a href="https://www.youtube.com/@ganjii_senkyo" target="_blank" rel="noopener">@ganjii_senkyo</a></p>
+        </div>
+        <div class="channel">
+          <p class="kind">お知らせ</p>
+          <h3>X（旧Twitter）</h3>
+          <p>新刊の発売日などをお知らせしています。</p>
+          <p class="url"><a href="https://x.com/BaatakaWeb3" target="_blank" rel="noopener">@BaatakaWeb3</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">お問い合わせ</p>
+        <h2>お仕事のご相談</h2>
+      </header>
+      <div class="contact-box">
+        <p>次のようなご相談を、メールで受け付けています。</p>
+        <ul>
+          <li>紹介マンガ・説明マンガの制作</li>
+          <li>勉強会・講座の講師</li>
+          <li>団体向けのアプリ・Webサイトの相談</li>
+          <li>取材・本についてのお問い合わせ</li>
+        </ul>
+        <p class="mail"><a href="mailto:mmnobd36@gmail.com">mmnobd36@gmail.com</a></p>
+        <p class="small">件名に「ご相談」とお書きいただくと、見落としなくお返事できます。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span class="logo">ばーたか<span>カンパニー</span></span>
+    <p>© 2026 ばーたかカンパニー</p>
+  </div>
+</footer>
+</body>
+</html>
