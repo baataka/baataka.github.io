@@ -16,7 +16,7 @@
 <meta name="description" content="ばーたかカンパニーは、生成AIで歴史や選挙の仕組みを解説するマンガを作り、Kindleで出版しています。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Dela+Gothic+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Dela+Gothic+One&family=Noto+Sans+JP:wght@900&display=swap">
 <style>
 /* Layout: マンガの1ページのように、太い墨線の「コマ」で区切る。墨＋朱の二色刷りに、スクリーントーンの網点を少しだけ。 */
 :root {
@@ -58,6 +58,7 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; line-height: 1.35; margin: 0; text-wrap: balance; word-break: auto-phrase; }
+h3, h4 { font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; font-weight: 900; }
 .nb { display: inline-block; }
 p { margin: 0; }
 a { color: inherit; }
@@ -146,6 +147,13 @@ mark.todo {
 .sec-head h2 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); }
 .sec-head p.sub { color: var(--ink-soft); max-width: 40em; }
 
+/* お知らせ */
+.news { list-style: none; margin: 0; padding: 0; border-top: var(--line) solid var(--ink); }
+.news li { display: grid; grid-template-columns: 9.5em 5.5em minmax(0, 1fr); gap: .25rem 1rem; align-items: baseline; padding: .85rem 0; border-bottom: 1px solid var(--ink-soft); }
+.news time { font-weight: 700; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.news .plan { font-size: .75rem; border: 2px solid var(--ink); padding: 0 .45em; margin-right: .6em; }
+.news .kind { font-size: .8rem; font-weight: 700; color: var(--spot); }
+
 /* 作品 */
 .series { display: grid; gap: 1.5rem; }
 .series + .series { margin-top: 3.5rem; padding-top: 3rem; border-top: 1px dashed var(--ink-soft); }
@@ -165,6 +173,14 @@ mark.todo {
 .book .date { font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .book .buy { font-size: .9rem; font-weight: 700; }
 .book .buy a { text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.books.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1.4rem; }
+.group { font-size: 1.1rem; padding-left: .7rem; border-left: 6px solid var(--spot); }
+.series-foot + .group { margin-top: 1.25rem; }
+.book-note { grid-column: span 2; align-self: start; border: 2px dashed var(--ink-soft); padding: 1.4rem 1.5rem; display: grid; gap: .6rem; min-width: 0; }
+.book-note h4 { font-size: 1.15rem; }
+.book-note p { font-size: .95rem; }
+.book-note .tag { font-size: .75rem; font-weight: 700; letter-spacing: .12em; color: var(--spot); }
+.book-note .small { font-size: .82rem; color: var(--ink-soft); }
 .series-foot { font-size: .9rem; color: var(--ink-soft); }
 .credit { margin-top: 3rem; font-size: .82rem; color: var(--ink-soft); }
 
@@ -216,8 +232,7 @@ mark.todo {
 .channel .url { font-size: .88rem; font-weight: 700; overflow-wrap: anywhere; }
 .channel .url a { text-underline-offset: 4px; }
 .channel.wide { grid-column: 1 / -1; }
-.channel.last { order: 9; }
-.yt { list-style: none; margin: .2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; }
+.yt { list-style: none; margin: .2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 2rem; }
 .yt li { display: grid; gap: .35rem; align-content: start; min-width: 0; padding-top: .75rem; border-top: 1px dashed var(--ink-soft); }
 .yt h4 { font-size: 1.05rem; }
 
@@ -236,7 +251,9 @@ footer.site-foot a { color: var(--ink-soft); }
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); padding-block: 2rem 3rem; gap: 2rem; }
   .stack { max-width: 360px; }
-  .books { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .books, .books.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .news li { grid-template-columns: auto 1fr; }
+  .news p { grid-column: 1 / -1; }
   .koma { grid-template-columns: minmax(0, 1fr); }
   .p1, .p2, .p3, .p4 { grid-column: auto; }
   .steps { grid-template-columns: minmax(0, 1fr); }
@@ -263,10 +280,12 @@ footer.site-foot a { color: var(--ink-soft); }
     <a class="logo" href="#top">ばーたか<span>カンパニー</span></a>
     <nav aria-label="ページ内の案内">
       <ul>
+        <li><a href="#news">お知らせ</a></li>
         <li><a href="#works">作品</a></li>
         <li><a href="#services">できること</a></li>
         <li><a href="#process">制作の流れ</a></li>
         <li><a href="#profile">プロフィール</a></li>
+        <li><a href="#channels">発信</a></li>
         <li><a href="#contact">お問い合わせ</a></li>
       </ul>
     </nav>
@@ -280,7 +299,7 @@ footer.site-foot a { color: var(--ink-soft); }
       <div class="hero-copy">
         <p class="eyebrow">AIマンガの制作と電子出版</p>
         <h1><span class="nb">むずかしい</span><span class="nb">決まりごとを、</span><span class="nb"><em>マンガ</em>で</span><span class="nb">読める形に。</span></h1>
-        <p class="lead">ばーたかカンパニーは、生成AIを使って、歴史や選挙など社会の仕組みを解説するマンガを作り、Kindleで出版しています。紹介マンガの制作や、地域の団体のためのアプリづくりもお引き受けします。</p>
+        <p class="lead">ばーたかカンパニーは、生成AIを使って、歴史や選挙など社会の仕組みを解説するマンガを作り、Kindleの本とYouTubeの動画で届けています。紹介マンガの制作や、地域の団体のためのアプリづくりもお引き受けします。</p>
         <div class="cta">
           <a class="btn primary" href="#works">作品を見る</a>
           <a class="btn" href="#contact">お仕事を相談する</a>
@@ -289,11 +308,28 @@ footer.site-foot a { color: var(--ink-soft); }
       <div class="hero-art">
         <div class="stack">
           <img src="img/senkyo-chijousen.jpg" width="480" height="768" alt="『教科書が書かない選挙 地上戦の巻』の表紙">
-          <img src="img/nihonshi-1.jpg" width="480" height="768" alt="『教科書が書かない日本史 第1集』の表紙">
+          <img src="img/oguri.jpg" width="480" height="768" alt="『教科書が書かない日本史 特別編 小栗忠順の巻』の表紙">
           <img src="img/senkyo-kuchusen.jpg" width="480" height="768" alt="『教科書が書かない選挙 空中戦の巻』の表紙">
         </div>
         <p class="bubble">待てい！<small>参謀・がんじい</small></p>
       </div>
+    </div>
+  </section>
+
+  <section id="news" class="section tone">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">お知らせ</p>
+        <h2>最近の活動とこれから</h2>
+      </header>
+      <ul class="news">
+        <li><time datetime="2026-12-15">2026年12月15日</time><span class="kind">本</span><p>『教科書が書かない日本史 第4集』発売。士農工商・元寇・縄文の3話です。</p></li>
+        <li><time datetime="2026-12-19">2026年12月19日</time><span class="kind">動画</span><p><b class="plan">予定</b>12分の動画「なぜ日本は鎖国したのか」を公開（夜6時）。</p></li>
+        <li><time datetime="2026-12-26">2026年12月26日</time><span class="kind">動画</span><p><b class="plan">予定</b>「日本のロケット」シリーズの第1話を公開（夜6時）。</p></li>
+        <li><time datetime="2026-12-29">2026年12月29日</time><span class="kind">本</span><p><b class="plan">予定</b>『教科書が書かない日本史 第5集』発売。遣隋使・寺子屋・日本国憲法の3話です。</p></li>
+        <li><time datetime="2027-01-06">2027年1月6日</time><span class="kind">本・動画</span><p><b class="plan">予定</b>特別編『小栗忠順の巻』の発売と、13分の動画「小栗忠順とは何者か」の公開（夜6時）。</p></li>
+        <li><time datetime="2027-01-13">2027年1月13日</time><span class="kind">本・動画</span><p><b class="plan">予定</b>特別編『栗本鋤雲の巻』の発売と、8分の動画「栗本鋤雲とは何者か」の公開（夜6時）。</p></li>
+      </ul>
     </div>
   </section>
 
@@ -307,34 +343,34 @@ footer.site-foot a { color: var(--ink-soft); }
 
       <article class="series">
         <div class="series-head">
-          <h3><span class="sub">シリーズ 全3巻</span>がんじいと咲耶の 教科書が書かない選挙</h3>
+          <h3><span class="sub">シリーズ 全3巻・すべて発売中</span>がんじいと咲耶の 教科書が書かない選挙</h3>
           <p>公職選挙法の「できる・できない」を、一話ずつマンガで確かめるシリーズです。がんじいが「待てい！」と止めながら、事前運動・戸別訪問・寄附の禁止などを解説します。特定の政党に寄らない、中立の教科書です。</p>
           <p class="meta">電子版 各780円／ペーパーバック 1,452円（税込・A5判）</p>
         </div>
         <ul class="books">
-          <li class="book">
-            <a class="cover" href="https://www.amazon.co.jp/dp/B0HNF3L6N1" target="_blank" rel="noopener"><img src="img/senkyo-chijousen.jpg" width="480" height="768" alt="地上戦の巻の表紙"></a>
+          <li class="book" data-release="2026-11-01">
+            <a class="cover" href="https://www.amazon.co.jp/dp/B0HNF3L6N1" target="_blank" rel="noopener"><img src="img/senkyo-chijousen.jpg" width="480" height="768" loading="lazy" alt="地上戦の巻の表紙"></a>
             <div class="badges"><span class="badge on">発売中</span></div>
             <h4>地上戦の巻</h4>
             <p>あいさつ回り、駅立ち、ポスター、ビラ、後援会、選挙カー。足を使う活動の決まりをまとめました。</p>
-            <p class="date">2026年11月1日発売・電子版は読み放題の対象</p>
+            <p class="date">2026年11月1日<span class="when">発売</span></p>
             <p class="buy"><a href="https://www.amazon.co.jp/dp/B0HNF3L6N1" target="_blank" rel="noopener">電子版</a>／<a href="https://www.amazon.co.jp/dp/B0HQ4WR9RZ" target="_blank" rel="noopener">ペーパーバック</a></p>
           </li>
-          <li class="book">
-            <a class="cover" href="https://www.amazon.co.jp/dp/B0HNPM4LL8" target="_blank" rel="noopener"><img src="img/senkyo-kuchusen.jpg" width="480" height="768" alt="空中戦の巻の表紙"></a>
-            <div class="badges"><span class="badge">予約受付中</span></div>
+          <li class="book" data-release="2026-11-15">
+            <a class="cover" href="https://www.amazon.co.jp/dp/B0HNPM4LL8" target="_blank" rel="noopener"><img src="img/senkyo-kuchusen.jpg" width="480" height="768" loading="lazy" alt="空中戦の巻の表紙"></a>
+            <div class="badges"><span class="badge on">発売中</span></div>
             <h4>空中戦の巻</h4>
             <p>SNSやネットを使った選挙運動の決まり。2027年3月から変わるルールにも対応しています。</p>
-            <p class="date">2026年11月15日発売予定</p>
-            <p class="buy"><a href="https://www.amazon.co.jp/dp/B0HNPM4LL8" target="_blank" rel="noopener">Amazonで予約する</a></p>
+            <p class="date">2026年11月15日<span class="when">発売</span></p>
+            <p class="buy"><a href="https://www.amazon.co.jp/dp/B0HNPM4LL8" target="_blank" rel="noopener">電子版</a>／<a href="https://www.amazon.co.jp/dp/B0HS3L9J2X" target="_blank" rel="noopener">ペーパーバック</a></p>
           </li>
-          <li class="book">
-            <a class="cover" href="https://www.amazon.co.jp/dp/B0HPGNJ8G9" target="_blank" rel="noopener"><img src="img/senkyo-okane.jpg" width="480" height="768" alt="お金の巻の表紙"></a>
-            <div class="badges"><span class="badge">予約受付中</span></div>
+          <li class="book" data-release="2026-11-29">
+            <a class="cover" href="https://www.amazon.co.jp/dp/B0HPGNJ8G9" target="_blank" rel="noopener"><img src="img/senkyo-okane.jpg" width="480" height="768" loading="lazy" alt="お金の巻の表紙"></a>
+            <div class="badges"><span class="badge on">発売中</span></div>
             <h4>お金の巻</h4>
             <p>供託金、選挙公営、後援会と政党の会計、収支報告書まで。選挙のお金の決まりをまとめました。</p>
-            <p class="date">2026年11月29日発売予定</p>
-            <p class="buy"><a href="https://www.amazon.co.jp/dp/B0HPGNJ8G9" target="_blank" rel="noopener">Amazonで予約する</a></p>
+            <p class="date">2026年11月29日<span class="when">発売</span></p>
+            <p class="buy"><a href="https://www.amazon.co.jp/dp/B0HPGNJ8G9" target="_blank" rel="noopener">電子版</a>／<a href="https://www.amazon.co.jp/dp/B0HPVPP1N1" target="_blank" rel="noopener">ペーパーバック</a></p>
           </li>
         </ul>
       </article>
@@ -342,39 +378,112 @@ footer.site-foot a { color: var(--ink-soft); }
       <article class="series">
         <div class="series-head">
           <h3><span class="sub">シリーズ 刊行中</span>がんじいと咲耶の 教科書が書かない日本史</h3>
-          <p>「あなたが習った歴史は、ひとつの見方にすぎなかった」。教科書ではさらりと流される日本史の出来事を、がんじいと咲耶の掛け合いで読むマンガです。全30話を、3〜4話ずつの「集」にまとめて刊行しています。</p>
+          <p>「あなたが習った歴史は、ひとつの見方にすぎなかった」。教科書ではさらりと流される日本史の出来事を、がんじいと咲耶の掛け合いで読むマンガです。全30話を、2〜4話ずつの「集」にまとめて刊行しています。</p>
           <p class="meta">Kindle版 1冊250円から</p>
         </div>
-        <ul class="books">
-          <li class="book">
-            <a class="cover" href="https://www.amazon.co.jp/dp/B0HM3H157F" target="_blank" rel="noopener"><img src="img/nihonshi-1.jpg" width="480" height="768" alt="日本史 第1集の表紙"></a>
+        <h4 class="group">特別編　2027年の大河ドラマの時代を読む</h4>
+        <ul class="books four">
+          <li class="book" data-release="2027-01-06">
+            <a class="cover" href="https://www.amazon.co.jp/dp/B0HPKGLJM4" target="_blank" rel="noopener"><img src="img/oguri.jpg" width="480" height="768" loading="lazy" alt="特別編 小栗忠順の巻の表紙"></a>
+            <div class="badges"><span class="badge">予約受付中</span></div>
+            <h4>小栗忠順の巻</h4>
+            <p>「逆賊」と呼ばれた幕臣は、何を残したのか。小判、横須賀製鉄所、その最期までの4話。</p>
+            <p class="date">2027年1月6日<span class="when">発売予定</span>・300円</p>
+            <p class="buy"><a href="https://www.amazon.co.jp/dp/B0HPKGLJM4" target="_blank" rel="noopener">Amazonで見る</a></p>
+          </li>
+          <li class="book" data-release="2027-01-13">
+            <a class="cover" href="https://www.amazon.co.jp/dp/B0HVB7YVXL" target="_blank" rel="noopener"><img src="img/kurimoto.jpg" width="480" height="768" loading="lazy" alt="特別編 栗本鋤雲の巻の表紙"></a>
+            <div class="badges"><span class="badge">予約受付中</span></div>
+            <h4>栗本鋤雲の巻</h4>
+            <p>小栗の盟友、栗本鋤雲（くりもと じょうん）。幕府とフランスをつないだ人の歩みです。</p>
+            <p class="date">2027年1月13日<span class="when">発売予定</span>・300円</p>
+            <p class="buy"><a href="https://www.amazon.co.jp/dp/B0HVB7YVXL" target="_blank" rel="noopener">Amazonで見る</a></p>
+          </li>
+          <li class="book-note">
+            <p class="tag">準備中</p>
+            <h4>紙の本　上巻・下巻</h4>
+            <p>第1集から第10集までを、上下2冊の紙の本にまとめています。いまは試し刷りを確かめる段階です。</p>
+          </li>
+        </ul>
+        <p class="series-foot">大河ドラマ「逆賊の幕臣」の主人公・小栗忠順（おぐり ただまさ）と、その盟友を取り上げた本です。NHKおよび大河ドラマとは関係ありません。</p>
+        <h4 class="group">本編　全30話を10集で</h4>
+        <ul class="books four">
+          <li class="book" data-release="2026-11-01">
+            <a class="cover" href="https://www.amazon.co.jp/dp/B0HM3H157F" target="_blank" rel="noopener"><img src="img/nihonshi-1.jpg" width="480" height="768" loading="lazy" alt="日本史 第1集の表紙"></a>
             <div class="badges"><span class="badge on">発売中</span></div>
             <h4>第1集</h4>
             <p>神武天皇／竹内文献／聖徳太子</p>
-            <p class="date">2026年11月1日発売・250円</p>
+            <p class="date">2026年11月1日<span class="when">発売</span>・250円</p>
             <p class="buy"><a href="https://www.amazon.co.jp/dp/B0HM3H157F" target="_blank" rel="noopener">Amazonで見る</a></p>
           </li>
-          <li class="book">
-            <a class="cover" href="https://www.amazon.co.jp/dp/B0HM3NXRS9" target="_blank" rel="noopener"><img src="img/nihonshi-2.jpg" width="480" height="768" alt="日本史 第2集の表紙"></a>
-            <div class="badges"><span class="badge">予約受付中</span></div>
+          <li class="book" data-release="2026-11-15">
+            <a class="cover" href="https://www.amazon.co.jp/dp/B0HM3NXRS9" target="_blank" rel="noopener"><img src="img/nihonshi-2.jpg" width="480" height="768" loading="lazy" alt="日本史 第2集の表紙"></a>
+            <div class="badges"><span class="badge on">発売中</span></div>
             <h4>第2集</h4>
             <p>鎖国／黒船／明治維新</p>
-            <p class="date">2026年11月15日発売予定・250円</p>
-            <p class="buy"><a href="https://www.amazon.co.jp/dp/B0HM3NXRS9" target="_blank" rel="noopener">Amazonで予約する</a></p>
+            <p class="date">2026年11月15日<span class="when">発売</span>・250円</p>
+            <p class="buy"><a href="https://www.amazon.co.jp/dp/B0HM3NXRS9" target="_blank" rel="noopener">Amazonで見る</a></p>
           </li>
-          <li class="book">
-            <a class="cover" href="https://www.amazon.co.jp/dp/B0HMND3Q4G" target="_blank" rel="noopener"><img src="img/nihonshi-3.jpg" width="480" height="768" alt="日本史 第3集の表紙"></a>
-            <div class="badges"><span class="badge">予約受付中</span></div>
+          <li class="book" data-release="2026-12-01">
+            <a class="cover" href="https://www.amazon.co.jp/dp/B0HMND3Q4G" target="_blank" rel="noopener"><img src="img/nihonshi-3.jpg" width="480" height="768" loading="lazy" alt="日本史 第3集の表紙"></a>
+            <div class="badges"><span class="badge on">発売中</span></div>
             <h4>第3集</h4>
             <p>日露戦争／大東亜戦争／東京裁判／教科書裁判</p>
-            <p class="date">2026年12月1日発売予定・300円</p>
-            <p class="buy"><a href="https://www.amazon.co.jp/dp/B0HMND3Q4G" target="_blank" rel="noopener">Amazonで予約する</a></p>
+            <p class="date">2026年12月1日<span class="when">発売</span>・300円</p>
+            <p class="buy"><a href="https://www.amazon.co.jp/dp/B0HMND3Q4G" target="_blank" rel="noopener">Amazonで見る</a></p>
+          </li>
+          <li class="book" data-release="2026-12-15">
+            <a class="cover" href="https://www.amazon.co.jp/dp/B0HMPDF68L" target="_blank" rel="noopener"><img src="img/nihonshi-4.jpg" width="480" height="768" loading="lazy" alt="日本史 第4集の表紙"></a>
+            <div class="badges"><span class="badge on">発売中</span></div>
+            <h4>第4集</h4>
+            <p>士農工商／元寇／縄文</p>
+            <p class="date">2026年12月15日<span class="when">発売</span>・250円</p>
+            <p class="buy"><a href="https://www.amazon.co.jp/dp/B0HMPDF68L" target="_blank" rel="noopener">Amazonで見る</a></p>
+          </li>
+          <li class="book" data-release="2026-12-29">
+            <a class="cover" href="https://www.amazon.co.jp/dp/B0HTY7H5NP" target="_blank" rel="noopener"><img src="img/nihonshi-5.jpg" width="480" height="768" loading="lazy" alt="日本史 第5集の表紙"></a>
+            <div class="badges"><span class="badge">予約受付中</span></div>
+            <h4>第5集</h4>
+            <p>遣隋使／寺子屋／日本国憲法</p>
+            <p class="date">2026年12月29日<span class="when">発売予定</span>・250円</p>
+            <p class="buy"><a href="https://www.amazon.co.jp/dp/B0HTY7H5NP" target="_blank" rel="noopener">Amazonで見る</a></p>
+          </li>
+          <li class="book" data-release="2027-01-12">
+            <a class="cover" href="https://www.amazon.co.jp/dp/B0HV2XLJMB" target="_blank" rel="noopener"><img src="img/nihonshi-6.jpg" width="480" height="768" loading="lazy" alt="日本史 第6集の表紙"></a>
+            <div class="badges"><span class="badge">予約受付中</span></div>
+            <h4>第6集</h4>
+            <p>教育勅語／特攻隊</p>
+            <p class="date">2027年1月12日<span class="when">発売予定</span>・250円</p>
+            <p class="buy"><a href="https://www.amazon.co.jp/dp/B0HV2XLJMB" target="_blank" rel="noopener">Amazonで見る</a></p>
+          </li>
+          <li class="book" data-release="2027-01-26">
+            <a class="cover" href="https://www.amazon.co.jp/dp/B0HTX7QJXX" target="_blank" rel="noopener"><img src="img/nihonshi-7.jpg" width="480" height="768" loading="lazy" alt="日本史 第7集の表紙"></a>
+            <div class="badges"><span class="badge">予約受付中</span></div>
+            <h4>第7集</h4>
+            <p>インドネシア独立／満州事変</p>
+            <p class="date">2027年1月26日<span class="when">発売予定</span>・250円</p>
+            <p class="buy"><a href="https://www.amazon.co.jp/dp/B0HTX7QJXX" target="_blank" rel="noopener">Amazonで見る</a></p>
+          </li>
+          <li class="book" data-release="2027-02-09">
+            <a class="cover" href="https://www.amazon.co.jp/dp/B0HTVSYD3P" target="_blank" rel="noopener"><img src="img/nihonshi-8.jpg" width="480" height="768" loading="lazy" alt="日本史 第8集の表紙"></a>
+            <div class="badges"><span class="badge">予約受付中</span></div>
+            <h4>第8集</h4>
+            <p>原爆／田沼意次／ハル・ノート</p>
+            <p class="date">2027年2月9日<span class="when">発売予定</span>・250円</p>
+            <p class="buy"><a href="https://www.amazon.co.jp/dp/B0HTVSYD3P" target="_blank" rel="noopener">Amazonで見る</a></p>
           </li>
         </ul>
-        <p class="series-foot">第4集は2026年12月15日発売予定（<a href="https://www.amazon.co.jp/dp/B0HMPDF68L" target="_blank" rel="noopener">予約ページ</a>）。第5集以降も順に刊行します。1分の動画版は、YouTube「<a href="https://www.youtube.com/@ganzi-nihonshi" target="_blank" rel="noopener">がんじい日本史</a>」で見られます。</p>
+        <p class="series-foot">第9集と第10集も、続けて刊行する予定です。動画版は、YouTube「<a href="https://www.youtube.com/@ganzi-nihonshi" target="_blank" rel="noopener">がんじい日本史</a>」で見られます。</p>
       </article>
 
-      <p class="credit">両シリーズは、CryptoNinjaの二次創作（非公式）として制作しています。</p>
+      <article class="series">
+        <div class="series-head">
+          <h3><span class="sub">そのほかの作品</span>LINEスタンプ</h3>
+          <p>動物たちの敬語スタンプなどを作り、LINE STOREで130点以上を販売しています（2026年12月時点）。作る様子は、YouTube「<a href="https://www.youtube.com/@baataka_kobo" target="_blank" rel="noopener">ばーたかのAI工房</a>」で記録しています。</p>
+        </div>
+      </article>
+
+      <p class="credit">マンガの両シリーズは、CryptoNinjaの二次創作（非公式）として制作しています。</p>
     </div>
   </section>
 
@@ -445,7 +554,7 @@ footer.site-foot a { color: var(--ink-soft); }
             <p>ばーたかカンパニー 代表／マンガ著者</p>
           </div>
         </div>
-        <p class="bio">生成AIでマンガを作り、Kindleで出版しています。2026年7月にアプリの開発を始め、9月からAIマンガの制作に取りかかりました。同年11月1日に、個人事業「ばーたかカンパニー」として開業。AI時代の発信や、CryptoNinjaの二次創作（非公式）にも取り組んでいます。</p>
+        <p class="bio">生成AIでマンガを作り、Kindleで出版しています。2026年7月にアプリの開発を始め、9月からAIマンガの制作に取りかかりました。同年11月1日に、個人事業「ばーたかカンパニー」として開業。12月からは、自分の声で語る長い動画も作っています。AI時代の発信や、CryptoNinjaの二次創作（非公式）にも取り組み、野球の審判もしています。</p>
         <p class="bio">親の介護のために早期退職し、同居する孫の世話もするなかで、世の中の仕組みが間違っていると感じることが多くありました。政治に興味を持つうちに、日本の歴史を学びたいと思うようになったのが、この仕事を始めたきっかけです。</p>
       </div>
       <div class="facts">
@@ -475,7 +584,7 @@ footer.site-foot a { color: var(--ink-soft); }
           <ul class="yt">
             <li>
               <h4>がんじい日本史</h4>
-              <p>教科書が書かない日本史を、1分のマンガ動画で。がんじいとイチヤの意見を、資料をもとに見比べます。</p>
+              <p>教科書が書かない日本史を、1分のマンガ動画で。がんじいとイチヤの意見を、資料をもとに見比べます。10分前後の長い動画も始めます。</p>
               <p class="url"><a href="https://www.youtube.com/@ganzi-nihonshi" target="_blank" rel="noopener">@ganzi-nihonshi</a></p>
             </li>
             <li>
@@ -483,19 +592,24 @@ footer.site-foot a { color: var(--ink-soft); }
               <p>選挙の決まりを、1分の動画で確かめられます。</p>
               <p class="url"><a href="https://www.youtube.com/@ganjii_senkyo" target="_blank" rel="noopener">@ganjii_senkyo</a></p>
             </li>
+            <li>
+              <h4>ばーたかのAI工房</h4>
+              <p>AIでLINEスタンプやマンガを作り、うまくいったことも失敗も、そのまま記録しています。</p>
+              <p class="url"><a href="https://www.youtube.com/@baataka_kobo" target="_blank" rel="noopener">@baataka_kobo</a></p>
+            </li>
           </ul>
         </div>
         <div class="channel">
           <p class="kind">ニュースレター</p>
           <h3>Substack</h3>
-          <p>日本史マンガの各話の話題を、記事で掘り下げています。</p>
+          <p>日本史マンガの各話の話題を、記事で掘り下げています。短いノートは毎日届けています。</p>
           <p class="url"><a href="https://baataka.substack.com" target="_blank" rel="noopener">baataka.substack.com</a></p>
         </div>
-        <div class="channel wide last">
-          <p class="kind">お知らせ</p>
-          <h3>X（旧Twitter）</h3>
-          <p>新刊の発売日などをお知らせしています。</p>
-          <p class="url"><a href="https://x.com/BaatakaWeb3" target="_blank" rel="noopener">@BaatakaWeb3</a></p>
+        <div class="channel">
+          <p class="kind">記事</p>
+          <h3>note</h3>
+          <p>Substackで書いた日本史の記事を、1本ずつ載せています。</p>
+          <p class="url"><a href="https://note.com/vast_murre621" target="_blank" rel="noopener">note.com/vast_murre621</a></p>
         </div>
         <div class="channel">
           <p class="kind">ショート動画</p>
@@ -506,7 +620,7 @@ footer.site-foot a { color: var(--ink-soft); }
         <div class="channel">
           <p class="kind">ショート動画</p>
           <h3>Threads</h3>
-          <p>同じ動画に、ひとことを添えて毎日18時に投稿しています。</p>
+          <p>日本史と選挙の1分マンガ動画を、ひとことを添えて投稿しています。</p>
           <p class="url"><a href="https://www.threads.com/@baataka0306" target="_blank" rel="noopener">@baataka0306</a></p>
         </div>
         <div class="channel">
@@ -514,6 +628,12 @@ footer.site-foot a { color: var(--ink-soft); }
           <h3>Facebook</h3>
           <p>Facebookページ「ばーたか｜教科書が書かない日本史マンガ」でも毎日18時に公開しています。</p>
           <p class="url"><a href="https://www.facebook.com/1434755969726782" target="_blank" rel="noopener">Facebookページ</a></p>
+        </div>
+        <div class="channel">
+          <p class="kind">お知らせ</p>
+          <h3>X（旧Twitter）</h3>
+          <p>新刊の発売日などをお知らせしています。</p>
+          <p class="url"><a href="https://x.com/BaatakaWeb3" target="_blank" rel="noopener">@BaatakaWeb3</a></p>
         </div>
       </div>
     </div>
@@ -548,5 +668,22 @@ footer.site-foot a { color: var(--ink-soft); }
     <p>© 2026 ばーたかカンパニー</p>
   </div>
 </footer>
+
+<script>
+/* 発売日(日本時間)が来たら「予約受付中」を「発売中」に変え、過ぎたお知らせの「予定」を消す */
+(function () {
+  var today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  document.querySelectorAll('.book[data-release]').forEach(function (b) {
+    var out = b.getAttribute('data-release') <= today, g = b.querySelector('.badge');
+    g.textContent = out ? '発売中' : '予約受付中';
+    g.classList.toggle('on', out);
+    b.querySelector('.when').textContent = out ? '発売' : '発売予定';
+  });
+  document.querySelectorAll('.news li').forEach(function (li) {
+    var plan = li.querySelector('.plan');
+    if (plan && li.querySelector('time').getAttribute('datetime') < today) plan.remove();
+  });
+})();
+</script>
 </body>
 </html>
