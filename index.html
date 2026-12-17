@@ -247,6 +247,11 @@ footer.site-foot .wrap { display: grid; gap: .4rem; }
 footer .logo { font-size: 1.05rem; color: var(--ink); }
 footer.site-foot a { color: var(--ink-soft); }
 
+/* セミナー動画 */
+.movie { display: grid; gap: 1rem; margin: 0; max-width: 860px; }
+.movie video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #fbfaf7; border: var(--line) solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+.movie figcaption { font-size: .9rem; color: var(--ink-soft); }
+
 /* 画面がせまいとき */
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); padding-block: 2rem 3rem; gap: 2rem; }
@@ -283,6 +288,7 @@ footer.site-foot a { color: var(--ink-soft); }
         <li><a href="#news">お知らせ</a></li>
         <li><a href="#works">作品</a></li>
         <li><a href="#services">できること</a></li>
+        <li><a href="#seminar">セミナー動画</a></li>
         <li><a href="#process">制作の流れ</a></li>
         <li><a href="#profile">プロフィール</a></li>
         <li><a href="#channels">発信</a></li>
@@ -523,6 +529,20 @@ footer.site-foot a { color: var(--ink-soft); }
           <p class="price">料金はご相談ください。</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="seminar" class="section">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">セミナー動画</p>
+        <h2>AIに「選ぶだけ」で頼む</h2>
+        <p class="sub">このホームページを、AIに頼んで1日で作って公開するまでの話です。頼み方の3段階と、実際につまずいたところをお見せします。</p>
+      </header>
+      <figure class="movie">
+        <video controls preload="none" playsinline width="1920" height="1080" poster="img/seminar-poster.jpg" src="video/seminar.mp4">この画面では動画を再生できません。<a href="video/seminar.mp4">動画のファイルを開く</a></video>
+        <figcaption>約8分。ばーたか本人の声をもとにしたAIの声で話しています。</figcaption>
+      </figure>
     </div>
   </section>
 
