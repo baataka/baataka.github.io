@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>野球の審判の道具、はじめに何をそろえる？｜ばーたかカンパニー</title>
+<link rel="canonical" href="https://baataka.github.io/shinpan-dougu.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="野球の審判の道具、はじめに何をそろえる？">
+<meta property="og:description" content="塁審と球審でいる物のちがい、買う前に聞くこと、そろえる順番をまとめました。">
+<meta property="og:url" content="https://baataka.github.io/shinpan-dougu.html">
+<meta property="og:image" content="https://baataka.github.io/img/shinpan-ruishin.png">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="少年野球や草野球で審判を始める人へ。塁審と球審でいる物のちがい、買う前に聞くこと、そろえる順番をまとめました。">
+<link rel="icon" href="img/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Dela+Gothic+One&family=Noto+Sans+JP:wght@900&display=swap">
+<style>body{margin:0}
+/* Layout: マンガの1ページのように、太い墨線の「コマ」で区切る。墨＋朱の二色刷りに、スクリーントーンの網点を少しだけ。 */
+:root {
+  --paper: #fbfaf7;
+  --ink: #1b1918;
+  --ink-soft: #5b5650;
+  --tone: #efece6;
+  --dot: #cdc8c0;
+  --spot: #b3122e;
+  --on-spot: #ffffff;
+  --todo: #fff1a1;
+  --todo-ink: #4d3f00;
+  --display: "Dela Gothic One", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --body: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --line: 3px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #151413; --ink: #f0ede7; --ink-soft: #b3ada5; --tone: #222020; --dot: #3b3835;
+    --spot: #ff5c70; --on-spot: #1b0a0d; --todo: #4a3d00; --todo-ink: #ffe680;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #151413; --ink: #f0ede7; --ink-soft: #b3ada5; --tone: #222020; --dot: #3b3835;
+  --spot: #ff5c70; --on-spot: #1b0a0d; --todo: #4a3d00; --todo-ink: #ffe680;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.85;
+  -webkit-text-size-adjust: 100%;
+}
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; line-height: 1.35; margin: 0; text-wrap: balance; word-break: auto-phrase; }
+h3, h4 { font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; font-weight: 900; }
+.nb { display: inline-block; }
+p { margin: 0; }
+a { color: inherit; }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--spot); outline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+
+.wrap {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+mark.todo {
+  background: var(--todo);
+  color: var(--todo-ink);
+  font-weight: 700;
+  padding: 0 .3em;
+  border-radius: 2px;
+}
+
+/* 叩き台の注意書き */
+.draftbar { background: var(--todo); color: var(--todo-ink); font-size: .875rem; }
+.draftbar .wrap { padding-block: .5rem; }
+
+/* ヘッダー */
+.site { border-bottom: var(--line) solid var(--ink); }
+.site .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding-block: .9rem; }
+.logo { font-family: var(--display); font-size: 1.35rem; text-decoration: none; letter-spacing: .02em; }
+.logo span { color: var(--spot); }
+.site nav { min-width: 0; max-width: 100%; }
+.site nav ul { display: flex; flex-wrap: wrap; gap: .2rem 1.25rem; list-style: none; margin: 0; padding: 0; white-space: nowrap; font-size: .95rem; font-weight: 700; }
+.site nav a { text-decoration: none; }
+.site nav a:hover { color: var(--spot); }
+
+/* ヒーロー */
+.hero {
+  border-bottom: var(--line) solid var(--ink);
+  background-image: radial-gradient(var(--dot) 1.1px, transparent 1.3px);
+  background-size: 7px 7px;
+}
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 2.5rem; align-items: center; padding-block: 3.5rem 4rem; }
+.hero-copy { background: var(--paper); border: var(--line) solid var(--ink); padding: 2rem 2rem 2.25rem; display: grid; gap: 1.1rem; min-width: 0; }
+.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .14em; color: var(--spot); }
+.hero h1 { font-size: clamp(1.9rem, 4.6vw, 3.1rem); }
+.hero h1 em { font-style: normal; color: var(--spot); }
+.lead { font-size: 1.05rem; max-width: 34em; }
+.cta { display: flex; flex-wrap: wrap; gap: .75rem; padding-top: .25rem; }
+.btn {
+  display: inline-block; text-decoration: none; font-weight: 700;
+  padding: .7rem 1.3rem; border: var(--line) solid var(--ink);
+  background: var(--paper); color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform .12s, box-shadow .12s;
+}
+.btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.btn.primary { background: var(--spot); color: var(--on-spot); }
+
+.hero-art { position: relative; min-width: 0; }
+.stack { position: relative; margin: 0 auto; width: 100%; max-width: 440px; aspect-ratio: 1 / 1.02; }
+.stack img {
+  position: absolute; top: 6%; width: 50%;
+  border: var(--line) solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+}
+.stack img:nth-child(1) { left: 0; transform: rotate(-7deg); }
+.stack img:nth-child(2) { left: 25%; top: 0; z-index: 2; }
+.stack img:nth-child(3) { left: 50%; transform: rotate(6deg); z-index: 1; }
+.bubble {
+  position: absolute; z-index: 3; right: -2%; bottom: 6%;
+  font-family: var(--display); font-size: clamp(1.3rem, 3vw, 1.8rem);
+  background: var(--paper); color: var(--ink);
+  border: var(--line) solid var(--ink); border-radius: 50%;
+  padding: .9rem 1.4rem; line-height: 1;
+}
+.bubble::after {
+  content: ""; position: absolute; left: 18%; top: -18px;
+  border: 12px solid transparent; border-bottom: 18px solid var(--ink); border-top: 0;
+  transform: rotate(-24deg);
+}
+.bubble small { display: block; font-family: var(--body); font-size: .7rem; font-weight: 700; color: var(--ink-soft); margin-top: .35rem; text-align: center; }
+
+/* セクション共通 */
+.section { padding-block: 4rem; border-bottom: var(--line) solid var(--ink); }
+.section.tone { background: var(--tone); }
+.sec-head { display: grid; gap: .35rem; margin-bottom: 2.25rem; }
+.sec-head h2 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); }
+.sec-head p.sub { color: var(--ink-soft); max-width: 40em; }
+
+/* お知らせ */
+.news { list-style: none; margin: 0; padding: 0; border-top: var(--line) solid var(--ink); }
+.news li { display: grid; grid-template-columns: 9.5em 5.5em minmax(0, 1fr); gap: .25rem 1rem; align-items: baseline; padding: .85rem 0; border-bottom: 1px solid var(--ink-soft); }
+.news time { font-weight: 700; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.news .plan { font-size: .75rem; border: 2px solid var(--ink); padding: 0 .45em; margin-right: .6em; }
+.news .kind { font-size: .8rem; font-weight: 700; color: var(--spot); }
+
+/* 作品 */
+.series { display: grid; gap: 1.5rem; }
+.series + .series { margin-top: 3.5rem; padding-top: 3rem; border-top: 1px dashed var(--ink-soft); }
+.series-head { display: grid; gap: .6rem; max-width: 46em; }
+.series-head h3 { font-size: clamp(1.2rem, 2.5vw, 1.55rem); }
+.series-head h3 .sub { display: block; font-family: var(--body); font-weight: 700; font-size: .8rem; letter-spacing: .1em; color: var(--spot); }
+.meta { font-size: .9rem; font-weight: 700; }
+.books { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.75rem; }
+.book { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: .5rem; min-width: 0; }
+.book .cover { display: block; border: var(--line) solid var(--ink); box-shadow: 5px 5px 0 var(--ink); margin-bottom: .6rem; transition: transform .12s, box-shadow .12s; }
+.book a.cover:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
+.book h4 { font-size: 1.15rem; }
+.badges { display: flex; flex-wrap: wrap; gap: .4rem; }
+.badge { font-size: .75rem; font-weight: 700; padding: .1rem .55rem; border: 2px solid var(--ink); letter-spacing: .04em; }
+.badge.on { background: var(--spot); border-color: var(--spot); color: var(--on-spot); }
+.book p { font-size: .95rem; }
+.book .date { font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.book .buy { font-size: .9rem; font-weight: 700; }
+.book .buy a { text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.books.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1.4rem; }
+.group { font-size: 1.1rem; padding-left: .7rem; border-left: 6px solid var(--spot); }
+.series-foot + .group { margin-top: 1.25rem; }
+.book-note { grid-column: span 2; align-self: start; border: 2px dashed var(--ink-soft); padding: 1.4rem 1.5rem; display: grid; gap: .6rem; min-width: 0; }
+.book-note h4 { font-size: 1.15rem; }
+.book-note p { font-size: .95rem; }
+.book-note .tag { font-size: .75rem; font-weight: 700; letter-spacing: .12em; color: var(--spot); }
+.book-note .small { font-size: .82rem; color: var(--ink-soft); }
+.series-foot { font-size: .9rem; color: var(--ink-soft); }
+.credit { margin-top: 3rem; font-size: .82rem; color: var(--ink-soft); }
+
+/* できること＝コマ割り */
+.koma { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.panel { background: var(--paper); border: var(--line) solid var(--ink); padding: 1.5rem 1.5rem 1.6rem; display: grid; align-content: start; gap: .7rem; min-width: 0; }
+.panel h3 { font-size: 1.25rem; }
+.panel p { font-size: .97rem; }
+.panel .tag { font-size: .75rem; font-weight: 700; letter-spacing: .12em; color: var(--spot); }
+.panel ul { margin: 0; padding-left: 1.2em; font-size: .95rem; }
+.panel .price { font-size: .9rem; font-weight: 700; }
+.p1 { grid-column: span 4; background-image: radial-gradient(var(--dot) 1.1px, transparent 1.3px); background-size: 7px 7px; background-color: var(--paper); }
+.p1 h3 { font-size: 1.6rem; }
+.p1 > * { background: var(--paper); }
+.p1 .inner { padding: 1rem 1.1rem; border: 2px solid var(--ink); display: grid; gap: .6rem; }
+.p2 { grid-column: span 2; }
+.p3 { grid-column: span 3; }
+.p4 { grid-column: span 3; }
+
+/* 制作の流れ */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; counter-reset: step; }
+.steps li { counter-increment: step; border-top: var(--line) solid var(--ink); padding-top: .9rem; display: grid; gap: .4rem; align-content: start; min-width: 0; }
+.steps li::before { content: counter(step); font-family: var(--display); font-size: 2rem; line-height: 1; color: var(--spot); }
+.steps h3 { font-size: 1.05rem; }
+.steps p { font-size: .92rem; }
+.process-note { margin-top: 2rem; padding: 1rem 1.25rem; border-left: 6px solid var(--spot); background: var(--tone); max-width: 44em; font-size: .95rem; }
+
+/* プロフィール＋事業者情報 */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+.profile { display: grid; gap: 1rem; }
+.profile .name { display: flex; align-items: center; gap: 1rem; }
+.avatar { flex: none; width: 104px; height: 104px; border: var(--line) solid var(--ink); border-radius: 50%; box-shadow: 4px 4px 0 var(--ink); background: #ffffff; object-fit: cover; }
+.profile .name h3 { font-size: 1.5rem; }
+.profile .name p { font-size: .9rem; color: var(--ink-soft); }
+.profile .bio { max-width: 34em; }
+.facts h3 { font-size: 1.15rem; margin-bottom: .75rem; }
+.facts dl { margin: 0; border-top: var(--line) solid var(--ink); }
+.facts .row { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--ink-soft); }
+.facts dt { font-weight: 700; font-size: .9rem; }
+.facts dd { margin: 0; font-size: .95rem; }
+.facts dd ul { margin: 0; padding-left: 1.1em; }
+
+/* 発信 */
+.channels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.channel { border: var(--line) solid var(--ink); padding: 1.25rem; display: grid; gap: .45rem; align-content: start; background: var(--paper); min-width: 0; }
+.channel .kind { font-size: .75rem; font-weight: 700; letter-spacing: .12em; color: var(--spot); }
+.channel h3 { font-size: 1.1rem; }
+.channel p { font-size: .92rem; }
+.channel .url { font-size: .88rem; font-weight: 700; overflow-wrap: anywhere; }
+.channel .url a { text-underline-offset: 4px; }
+.channel.wide { grid-column: 1 / -1; }
+.yt { list-style: none; margin: .2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 2rem; }
+.yt li { display: grid; gap: .35rem; align-content: start; min-width: 0; padding-top: .75rem; border-top: 1px dashed var(--ink-soft); }
+.yt h4 { font-size: 1.05rem; }
+
+/* お問い合わせ */
+.contact-box { border: var(--line) solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--paper); padding: 2rem; display: grid; gap: 1rem; max-width: 720px; }
+.contact-box ul { margin: 0; padding-left: 1.2em; }
+.mail { font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; }
+.contact-box .small { font-size: .88rem; color: var(--ink-soft); }
+
+footer.site-foot { padding-block: 2rem 2.5rem; font-size: .85rem; color: var(--ink-soft); }
+footer.site-foot .wrap { display: grid; gap: .4rem; }
+footer .logo { font-size: 1.05rem; color: var(--ink); }
+footer.site-foot a { color: var(--ink-soft); }
+
+/* セミナー動画 */
+.movie { display: grid; gap: 1rem; margin: 0; max-width: 860px; }
+.movie video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #fbfaf7; border: var(--line) solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+.movie figcaption { font-size: .9rem; color: var(--ink-soft); }
+
+/* 画面がせまいとき */
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); padding-block: 2rem 3rem; gap: 2rem; }
+  .stack { max-width: 360px; }
+  .books, .books.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .news li { grid-template-columns: auto 1fr; }
+  .news p { grid-column: 1 / -1; }
+  .koma { grid-template-columns: minmax(0, 1fr); }
+  .p1, .p2, .p3, .p4 { grid-column: auto; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .steps li { grid-template-columns: 2.6rem minmax(0, 1fr); column-gap: .75rem; }
+  .steps li::before { grid-row: span 2; }
+  .two { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .channels { grid-template-columns: minmax(0, 1fr); }
+  .yt { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .hero-copy { padding: 1.4rem 1.2rem 1.6rem; }
+  .books { gap: 1.75rem 1rem; }
+  .book h4 { font-size: 1rem; }
+  .book p { font-size: .88rem; }
+  .facts .row { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+  .contact-box { padding: 1.4rem; }
+  .bubble { right: 0; }
+}
+
+h1, h2 { font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; font-weight: 900; }
+.pr-note { border: 2px solid var(--ink); padding: .6rem .9rem; font-size: .88rem; background: var(--paper); }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
+.duo figure { margin: 0; border: var(--line) solid var(--ink); background: #ffffff; color: #1b1918; padding: 1rem .75rem .75rem; display: grid; gap: .6rem; justify-items: center; }
+.duo img { height: 300px; width: auto; }
+.duo figcaption { text-align: center; font-size: .9rem; line-height: 1.6; }
+.duo figcaption b { display: block; font-size: 1.15rem; }
+.ask { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ask li { border: var(--line) solid var(--ink); background: var(--paper); padding: 1.25rem; display: grid; gap: .5rem; align-content: start; }
+.ask h3 { font-size: 1.1rem; }
+.ask p { font-size: .95rem; }
+.src { margin-top: 1.25rem; font-size: .88rem; color: var(--ink-soft); max-width: 46em; }
+.tablebox { overflow-x: auto; }
+.tools-table { width: 100%; border-collapse: collapse; font-size: .97rem; }
+.tools-table th, .tools-table td { text-align: left; padding: .65rem .75rem; border-bottom: 1px solid var(--ink-soft); }
+.tools-table thead th { border-bottom: var(--line) solid var(--ink); font-size: .88rem; white-space: nowrap; }
+.tools-table td:nth-child(2), .tools-table td:nth-child(3) { white-space: nowrap; }
+.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tool { border: var(--line) solid var(--ink); background: var(--paper); padding: 1.4rem; display: grid; gap: .7rem; align-content: start; scroll-margin-top: 1rem; }
+.tool:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.tool h3 { font-size: 1.2rem; }
+.tool p { font-size: .96rem; }
+.tool .look b, .tool .own b { display: block; font-size: .85rem; color: var(--spot); }
+.tool .own { background: var(--tone); padding: .7rem .9rem; }
+.tool .buy a { font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 4px; display: inline-block; padding: .35rem 0; }
+.pr { display: inline-block; margin-left: .5em; font-size: .72rem; border: 1px solid currentColor; padding: 0 .4em; }
+.tools-title { font-size: 1.25rem; margin: 2.25rem 0 1rem; }
+.tools-title:first-of-type { margin-top: 0; }
+.plain { margin: 0; padding-left: 1.2em; display: grid; gap: .6rem; max-width: 46em; }
+.steps.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.text { max-width: 44em; display: grid; gap: .9rem; }
+.text .btn { justify-self: start; }
+@media (max-width: 860px) { .ask, .tools, .steps.three { grid-template-columns: minmax(0, 1fr); } .duo img { height: 240px; } }
+@media (max-width: 480px) { .duo img { height: 190px; } .tools-table { font-size: .9rem; } .tools-table th, .tools-table td { padding: .6rem .4rem; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html">ばーたか<span>カンパニー</span></a>
+    <nav aria-label="ページ内の案内"><ul>
+      <li><a href="#ask">買う前に</a></li><li><a href="#list">早見表</a></li><li><a href="#tools">道具</a></li><li><a href="#order">そろえる順番</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero"><div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1><span class="nb">野球の審判の道具、</span><span class="nb">はじめに何を</span><span class="nb">そろえる？</span></h1>
+      <p class="lead">少年野球や草野球で審判を頼まれた人へ。審判をしているわたしが、いる物と、急いで買わなくてよい物を分けてまとめました。</p>
+      <p>先に買うのは、インジケーター1つで十分です。服と防具は、所属する所に聞いてから決めましょう。</p>
+      <p class="pr-note">このページには広告があります。Amazonのアソシエイトとして、ばーたかは適格販売により収入を得ています。</p>
+    </div>
+    <div class="duo">
+      <figure><img src="img/shinpan-ruishin.png" alt="帽子と水色のシャツを着た塁審の絵"><figcaption><b>塁審</b>守る道具は着けない</figcaption></figure>
+      <figure><img src="img/shinpan-kyushin.png" alt="マスクを着けた球審の絵。シャツの中に防具を着ている"><figcaption><b>球審</b>シャツの中にも防具</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section id="ask" class="section tone"><div class="wrap">
+    <header class="sec-head"><h2>買う前に、3つ聞いておく</h2>
+      <p class="sub">チームの代表か、地域の審判部に聞きます。先に買うと、使えないことがあります。</p></header>
+    <ul class="ask">
+      <li><h3>服の色は決まっていますか</h3><p>シャツは水色の所も、白の所もあります。帽子やスラックスの色も、まとめて聞いておきます。</p></li>
+      <li><h3>防具は公認の物だけですか</h3><p>全日本軟式野球連盟の決まりでは、マスクなどは連盟公認の物を使います。</p></li>
+      <li><h3>借りられる道具はありますか</h3><p>マスクやプロテクターを、チームで持っていることがあります。</p></li>
+    </ul>
+    <p class="src">もとにした資料：<a href="https://jsbb.or.jp/docs/f4cfbac0f8c235056b40df8668d7c42a3eac6527.pdf" target="_blank" rel="noopener">全日本軟式野球連盟 規程細則（第12条）</a>。審判員の服装は支部で統一すること、マスク等の装具は連盟公認の物を使うことが書かれています。硬式やほかの団体では、決まりがちがいます。</p>
+  </div></section>
+
+  <section id="list" class="section"><div class="wrap">
+    <header class="sec-head"><h2>塁審と球審で、いる物がちがう</h2>
+      <p class="sub">球審は、投球や打球が体に当たることがあります。そのため、守る道具が増えます。</p></header>
+    <div class="tablebox"><table class="tools-table">
+      <thead><tr><th scope="col">道具</th><th scope="col">塁審</th><th scope="col">球審</th><th scope="col">いつそろえるか</th></tr></thead>
+      <tbody>
+<tr><th scope="row"><a href="#indicator">インジケーター</a></th><td>いる</td><td>いる</td><td>はじめに買う</td></tr>
+<tr><th scope="row"><a href="#wear">帽子・シャツ・スラックス</a></th><td>いる</td><td>いる</td><td>色を聞いてから</td></tr>
+<tr><th scope="row"><a href="#base_shoes">塁審のシューズ</a></th><td>いる</td><td>―</td><td>手持ちの靴でよいか聞く</td></tr>
+<tr><th scope="row"><a href="#mask">マスク</a></th><td>―</td><td>いる</td><td>借りられるか聞く</td></tr>
+<tr><th scope="row"><a href="#protector">プロテクター</a></th><td>―</td><td>いる</td><td>借りられるか聞く</td></tr>
+<tr><th scope="row"><a href="#legguard">レガース</a></th><td>―</td><td>いる</td><td>借りられるか聞く</td></tr>
+<tr><th scope="row"><a href="#cup">ファウルカップ</a></th><td>―</td><td>いる</td><td>自分の物を買う</td></tr>
+<tr><th scope="row"><a href="#plate_shoes">球審のシューズ</a></th><td>―</td><td>いる</td><td>続けると決めてから</td></tr>
+<tr><th scope="row"><a href="#bag">ボール袋</a></th><td>△</td><td>いる</td><td>借りられるか聞く</td></tr>
+<tr><th scope="row"><a href="#hake">はけ</a></th><td>―</td><td>いる</td><td>球審をするとき</td></tr>
+      </tbody></table></div>
+    <p class="src">道具の種類と役目は、日本野球機構の<a href="https://npb.jp/promotion/beginner_umpire/beginner_umpire_leaflet.pdf" target="_blank" rel="noopener">初心者向けリーフレット</a>をもとにしました。「いつそろえるか」は、わたしのおすすめです。△は、所によってちがいます。</p>
+  </div></section>
+
+  <section id="tools" class="section tone"><div class="wrap">
+    <header class="sec-head"><h2>道具ごとの役目と選び方</h2>
+      <p class="sub">値段と在庫は変わるので、リンクの先で確かめてください。</p></header>
+    <h3 class="tools-title">塁審も球審も使う物と、塁審の靴</h3>
+    <div class="tools">
+<article class="tool" id="indicator">
+  <h3>インジケーター</h3>
+  <p>ストライク・ボール・アウトの数を、手の中で数える道具です。左手で使います。</p>
+  <p class="look"><b>選ぶときに見る所</b>ダイヤルの数（3つか4つか）と、指で回しやすい大きさか。</p>
+  
+  <p class="buy"><a href="https://www.amazon.co.jp/s?k=%E9%87%8E%E7%90%83%20%E5%AF%A9%E5%88%A4%20%E3%82%A4%E3%83%B3%E3%82%B8%E3%82%B1%E3%83%BC%E3%82%BF%E3%83%BC&amp;tag=baataka-22" target="_blank" rel="sponsored nofollow noopener">Amazonでインジケーターを見る<span class="pr">広告</span></a></p>
+</article>
+<article class="tool" id="wear">
+  <h3>帽子・シャツ・スラックス</h3>
+  <p>審判だとひと目で分かるための服です。色は支部やチームで決まっています。</p>
+  <p class="look"><b>選ぶときに見る所</b>色を聞いてから買います。球審もするなら、シャツは中に防具を着られる大きさに。</p>
+  
+  <p class="buy"><a href="https://www.amazon.co.jp/s?k=%E9%87%8E%E7%90%83%20%E5%AF%A9%E5%88%A4%20%E3%82%A6%E3%82%A7%E3%82%A2&amp;tag=baataka-22" target="_blank" rel="sponsored nofollow noopener">Amazonで帽子・シャツ・スラックスを見る<span class="pr">広告</span></a></p>
+</article>
+<article class="tool" id="base_shoes">
+  <h3>塁審のシューズ</h3>
+  <p>見た目はトレーニングシューズに近い靴です。走る場面が多いので、軽さが助けになります。</p>
+  <p class="look"><b>選ぶときに見る所</b>色の決まり（黒など）と、土のグラウンドですべりにくいか。</p>
+  
+  <p class="buy"><a href="https://www.amazon.co.jp/s?k=%E9%87%8E%E7%90%83%20%E5%AF%A9%E5%88%A4%20%E3%82%B7%E3%83%A5%E3%83%BC%E3%82%BA%20%E5%A1%81%E5%AF%A9&amp;tag=baataka-22" target="_blank" rel="sponsored nofollow noopener">Amazonで塁審のシューズを見る<span class="pr">広告</span></a></p>
+</article>
+    </div>
+    <h3 class="tools-title">球審をするときに増える物</h3>
+    <div class="tools">
+<article class="tool" id="mask">
+  <h3>マスク</h3>
+  <p>投球や打球から顔を守ります。バッターが打ったあとは外して、左手に持ちます。</p>
+  <p class="look"><b>選ぶときに見る所</b>大会で使える公認の物か、のどまで守れるか、重すぎないか。</p>
+  
+  <p class="buy"><a href="https://www.amazon.co.jp/s?k=%E8%BB%9F%E5%BC%8F%E9%87%8E%E7%90%83%20%E5%AF%A9%E5%88%A4%20%E3%83%9E%E3%82%B9%E3%82%AF&amp;tag=baataka-22" target="_blank" rel="sponsored nofollow noopener">Amazonでマスクを見る<span class="pr">広告</span></a></p>
+</article>
+<article class="tool" id="protector">
+  <h3>プロテクター</h3>
+  <p>胸と肩を守ります。捕手とちがい、シャツの中に着ます。</p>
+  <p class="look"><b>選ぶときに見る所</b>「審判用」「インナー」と書かれた物か、肩まで守れるか。</p>
+  
+  <p class="buy"><a href="https://www.amazon.co.jp/s?k=%E9%87%8E%E7%90%83%20%E5%AF%A9%E5%88%A4%20%E3%83%97%E3%83%AD%E3%83%86%E3%82%AF%E3%82%BF%E3%83%BC%20%E3%82%A4%E3%83%B3%E3%83%8A%E3%83%BC&amp;tag=baataka-22" target="_blank" rel="sponsored nofollow noopener">Amazonでプロテクターを見る<span class="pr">広告</span></a></p>
+</article>
+<article class="tool" id="legguard">
+  <h3>レガース</h3>
+  <p>ひざから足首までを守ります。これもスラックスの中に着けます。</p>
+  <p class="look"><b>選ぶときに見る所</b>すねの長さに合うか、スラックスの中に収まるか。</p>
+  
+  <p class="buy"><a href="https://www.amazon.co.jp/s?k=%E9%87%8E%E7%90%83%20%E5%AF%A9%E5%88%A4%20%E3%83%AC%E3%82%AC%E3%83%BC%E3%82%B9&amp;tag=baataka-22" target="_blank" rel="sponsored nofollow noopener">Amazonでレガースを見る<span class="pr">広告</span></a></p>
+</article>
+<article class="tool" id="cup">
+  <h3>ファウルカップ</h3>
+  <p>股間を守ります。小さいけれど、忘れてはいけない防具です。</p>
+  <p class="look"><b>選ぶときに見る所</b>動いてもずれないか。専用の下着とセットの物もあります。</p>
+  
+  <p class="buy"><a href="https://www.amazon.co.jp/s?k=%E9%87%8E%E7%90%83%20%E3%83%95%E3%82%A1%E3%82%A6%E3%83%AB%E3%82%AB%E3%83%83%E3%83%97%20%E5%A4%A7%E4%BA%BA&amp;tag=baataka-22" target="_blank" rel="sponsored nofollow noopener">Amazonでファウルカップを見る<span class="pr">広告</span></a></p>
+</article>
+<article class="tool" id="plate_shoes">
+  <h3>球審のシューズ</h3>
+  <p>打球が当たったり、捕手に踏まれたりしてもけがをしにくい、安全靴のような作りです。</p>
+  <p class="look"><b>選ぶときに見る所</b>つま先と甲が守られているか、色の決まりに合うか。</p>
+  
+  <p class="buy"><a href="https://www.amazon.co.jp/s?k=%E9%87%8E%E7%90%83%20%E7%90%83%E5%AF%A9%20%E3%82%B7%E3%83%A5%E3%83%BC%E3%82%BA&amp;tag=baataka-22" target="_blank" rel="sponsored nofollow noopener">Amazonで球審のシューズを見る<span class="pr">広告</span></a></p>
+</article>
+<article class="tool" id="bag">
+  <h3>ボール袋</h3>
+  <p>かえのボールを入れて、腰のベルトに通します。雨の日用もあります。</p>
+  <p class="look"><b>選ぶときに見る所</b>ベルトに通せるか、ボールを片手で出しやすいか。</p>
+  
+  <p class="buy"><a href="https://www.amazon.co.jp/s?k=%E9%87%8E%E7%90%83%20%E5%AF%A9%E5%88%A4%20%E3%83%9C%E3%83%BC%E3%83%AB%E8%A2%8B&amp;tag=baataka-22" target="_blank" rel="sponsored nofollow noopener">Amazonでボール袋を見る<span class="pr">広告</span></a></p>
+</article>
+<article class="tool" id="hake">
+  <h3>はけ</h3>
+  <p>ホームベースの土をはらう、小さなブラシです。</p>
+  <p class="look"><b>選ぶときに見る所</b>ポケットかボール袋に入る大きさか。</p>
+  
+  <p class="buy"><a href="https://www.amazon.co.jp/s?k=%E9%87%8E%E7%90%83%20%E5%AF%A9%E5%88%A4%20%E3%83%8F%E3%82%B1&amp;tag=baataka-22" target="_blank" rel="sponsored nofollow noopener">Amazonではけを見る<span class="pr">広告</span></a></p>
+</article>
+    </div>
+    <p class="src">道具を全部着けると、4〜5キロになります（日本野球機構の資料より）。はじめて着ける日は、試合の前に動いてみてください。</p>
+  </div></section>
+
+  <section id="order" class="section"><div class="wrap">
+    <header class="sec-head"><h2>そろえる順番</h2></header>
+    <ol class="steps three">
+      <li><h3>まず塁審から</h3><p>インジケーターと、決まった色の服。ここまでで始められます。</p></li>
+      <li><h3>球審を頼まれたら</h3><p>防具は借りて試します。ファウルカップだけは、自分の物を用意します。</p></li>
+      <li><h3>続けると決めたら</h3><p>マスク、プロテクター、レガース、球審の靴を、体に合わせて買います。</p></li>
+    </ol>
+  </div></section>
+
+  <section id="learn" class="section tone"><div class="wrap">
+    <header class="sec-head"><h2>はじめての人が見るとよい資料</h2></header>
+    <ul class="plain">
+      <li><a href="https://npb.jp/promotion/beginner_umpire/beginner_umpire_leaflet.pdf" target="_blank" rel="noopener">審判員の基礎のキソ（日本野球機構・無料のPDF）</a><br>立つ場所と、アウトやセーフの動きが絵で分かります。</li>
+      <li><a href="https://www.jsbb.or.jp/umpires/" target="_blank" rel="noopener">審判を目指す方へ（全日本軟式野球連盟）</a><br>講習会は、都道府県の支部に問い合わせます。</li>
+    </ul>
+  </div></section>
+
+  <section id="stamp" class="section"><div class="wrap">
+    <header class="sec-head"><h2>審判どうしの連絡に</h2></header>
+    <div class="text">
+      <p>「審判いけます！」「代わり探します」「雨で中止です」。審判の連絡でよく使う言葉を、LINEスタンプにしました。わたしが作った物です。</p>
+      <a class="btn" href="https://line.me/S/sticker/38841254" target="_blank" rel="noopener">スタンプを見る</a>
+    </div>
+  </div></section>
+
+  <section id="writer" class="section tone"><div class="wrap">
+    <header class="sec-head"><h2>書いた人</h2></header>
+    <div class="text">
+      <p><b>ばーたか</b>　名古屋市で、AIを使ったマンガと本を作っています。野球の審判もしています。</p>
+      <p class="src">このページは個人が作ったもので、紹介した団体やメーカーとは関係ありません。決まりは2026年12月に確かめました。Amazonへのリンクを押すと、Amazonがクッキーで購入の記録を取ります。試合の前に、所属する所の決まりを確かめてください。</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span class="logo">ばーたか<span>カンパニー</span></span>
+  <p>Amazonのアソシエイトとして、ばーたかは適格販売により収入を得ています。</p>
+  <p><a href="index.html">ホームへ戻る</a>　<a href="privacy.html">プライバシーポリシー</a></p>
+  <p>© 2026 ばーたかカンパニー</p>
+</div></footer>
+
+</body>
+</html>
