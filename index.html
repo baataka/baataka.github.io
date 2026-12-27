@@ -182,6 +182,10 @@ mark.todo {
 .book-note .tag { font-size: .75rem; font-weight: 700; letter-spacing: .12em; color: var(--spot); }
 .book-note .small { font-size: .82rem; color: var(--ink-soft); }
 .series-foot { font-size: .9rem; color: var(--ink-soft); }
+.games { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.75rem; }
+.games img { display: block; width: 100%; height: auto; border: var(--line) solid var(--ink); }
+.games h4 { margin: .8rem 0 .2rem; font-size: 1.2rem; }
+.games p { margin: 0 0 .4rem; }
 .credit { margin-top: 3rem; font-size: .82rem; color: var(--ink-soft); }
 
 /* できること＝コマ割り */
@@ -332,6 +336,7 @@ footer.site-foot a { color: var(--ink-soft); }
         <li><time datetime="2026-12-15">2026年12月15日</time><span class="kind">本</span><p>『教科書が書かない日本史 第4集』発売。士農工商・元寇・縄文の3話です。</p></li>
         <li><time datetime="2026-12-19">2026年12月19日</time><span class="kind">動画</span><p><b class="plan">予定</b>12分の動画「なぜ日本は鎖国したのか」を公開（夜6時）。</p></li>
         <li><time datetime="2026-12-26">2026年12月26日</time><span class="kind">動画</span><p><b class="plan">予定</b>「日本のロケット」シリーズの第1話を公開（夜6時）。</p></li>
+        <li><time datetime="2026-12-27">2026年12月27日</time><span class="kind">ゲーム</span><p>無料のゲーム「<a href="yakyu-judge.html">野球ジャッジ！</a>」と「<a href="senkyo-judge.html">選挙ジャッジ！</a>」を公開。1回3分ほどで、登録はいりません。</p></li>
         <li><time datetime="2026-12-29">2026年12月29日</time><span class="kind">本</span><p><b class="plan">予定</b>『教科書が書かない日本史 第5集』発売。遣隋使・寺子屋・日本国憲法の3話です。</p></li>
         <li><time datetime="2027-01-06">2027年1月6日</time><span class="kind">本・動画</span><p><b class="plan">予定</b>特別編『小栗忠順の巻』の発売と、13分の動画「小栗忠順とは何者か」の公開（夜6時）。</p></li>
         <li><time datetime="2027-01-13">2027年1月13日</time><span class="kind">本・動画</span><p><b class="plan">予定</b>特別編『栗本鋤雲の巻』の発売と、8分の動画「栗本鋤雲とは何者か」の公開（夜6時）。</p></li>
@@ -482,6 +487,27 @@ footer.site-foot a { color: var(--ink-soft); }
         <p class="series-foot">第9集と第10集も、続けて刊行する予定です。動画版は、YouTube「<a href="https://www.youtube.com/@ganzi-nihonshi" target="_blank" rel="noopener">がんじい日本史</a>」で見られます。</p>
       </article>
 
+      <article class="series" id="games">
+        <div class="series-head">
+          <h3><span class="sub">無料・登録なし</span>ルールで遊ぶゲーム</h3>
+          <p>場面を見て、2つのボタンから正しい判定を選びます。まちがえても、その場で決まりがわかります。スマホでもパソコンでも遊べます。</p>
+        </div>
+        <ul class="games">
+          <li>
+            <a href="yakyu-judge.html"><img src="img/yakyu-judge.png" width="1200" height="630" loading="lazy" alt="「野球ジャッジ！」のタイトル画面。球審のおじさんが指をさしている"></a>
+            <h4>野球ジャッジ！</h4>
+            <p>あなたが球審になって、9回まで裁くゲームです。全72問、図つき。</p>
+            <p class="buy"><a href="yakyu-judge.html">野球ジャッジ！で遊ぶ</a></p>
+          </li>
+          <li>
+            <a href="senkyo-judge.html"><img src="img/senkyo-judge.png" width="1200" height="630" loading="lazy" alt="「選挙ジャッジ！」のタイトル画面。がんじいが数珠を持った手をつき出している"></a>
+            <h4>選挙ジャッジ！</h4>
+            <p>選挙でよくある場面を、がんじいが9問出題します。全55問。特定の政党や候補者を応援するものではありません。</p>
+            <p class="buy"><a href="senkyo-judge.html">選挙ジャッジ！で遊ぶ</a></p>
+          </li>
+        </ul>
+      </article>
+
       <article class="series">
         <div class="series-head">
           <h3><span class="sub">そのほかの作品</span>LINEスタンプ</h3>
@@ -489,7 +515,7 @@ footer.site-foot a { color: var(--ink-soft); }
         </div>
       </article>
 
-      <p class="credit">マンガの両シリーズは、CryptoNinjaの二次創作（非公式）として制作しています。</p>
+      <p class="credit">マンガの両シリーズと「選挙ジャッジ！」は、CryptoNinjaの二次創作（非公式）として制作しています。</p>
     </div>
   </section>
 
